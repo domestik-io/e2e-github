@@ -1,0 +1,21 @@
+# Ce fichier vous appartient : Domestik ne le réécrit jamais.
+# Il inclut les composants du catalogue Domestik v1.
+# Documentation et surcharges : https://docs.domestik.fr/ci
+
+name: domestik
+on:
+  push:
+    branches: [main, develop, "feature/**", "release/**", "hotfix/**"]
+  pull_request:
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: write
+jobs:
+  # Le nom du job donne le check requis : « domestik / status ».
+  domestik:
+    uses: domestik-io/domestik-ci/.github/workflows/gitflow.yml@v1
+    with:
+      stack: node
+      prod_approval: auto
+    secrets: inherit
