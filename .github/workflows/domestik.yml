@@ -18,7 +18,7 @@ jobs:
     with:
       stack: auto
       prod_approval: auto
-      path: "apps/web"
+      path: "apps/api"
       context: "."
       dockerfile: "apps/web/Dockerfile"
     secrets:
